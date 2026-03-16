@@ -1,0 +1,413 @@
+body{
+    margin:0;
+    font-family:'Times New Roman', Times, serif;
+     background-color:#fff8e7;
+     padding-top:80px;
+}
+
+/* ===== BANNER ===== */
+.banner{
+    height:70vh;
+
+    background:
+    linear-gradient(rgba(0, 0, 0, 0.479), rgba(0, 0, 0, 0.6)),
+    url("unnamed.jpg");
+
+    background-size:cover;
+    background-position:center;
+ 
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+/* TEXTO */
+.banner-texto{
+    max-width:700px;
+}
+
+.banner-texto h1{
+    font-size:50px;
+    margin-bottom:5px;
+}
+
+.banner-texto p{
+    font-size:18px;
+    line-height:1.4;
+    margin-bottom:10px;
+}
+
+/* BOTÃO */
+.botao-reserva{
+    display:inline-block;
+    margin-top:10px;
+    padding:15px 50px;
+    font-size:18px;
+    color:white;
+    background-color:#2e8b57;
+    border:none;
+    border-radius:5px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.botao-reserva:hover{
+    background-color:#41ffb6;
+    transform:scale(1.05);
+}
+
+/* ===== SEÇÃO RESERVA ===== */
+
+#reserva{
+    padding:80px 20px;
+    text-align:center;
+}
+.logo{
+    width:350px;
+    margin-bottom:5px;
+    display:block;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+@keyframes surgir{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+/* ===== SEÇÃO SOBRE ===== */
+
+.sobre{
+    background-color:#f5e6c8;
+    padding:80px 20px;
+    text-align:center;
+}
+
+.sobre h2{
+    font-size:40px;
+    margin-bottom:25px;
+    color:#2e3b2f;
+}
+
+.sobre p{
+    max-width:900px;
+    margin:auto;
+    font-size:20px;
+    line-height:1.8;
+    color:#333;
+}
+/* ===== MENU ===== */
+
+/* ===== MENU ===== */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:15px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0, 139, 86, 0.945);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.logo-menu{
+width:100px;
+}
+
+/* container dos links */
+.menu-links a{
+color:white;
+text-decoration:none;
+margin-left:30px;
+font-size:17px;
+position:relative;
+}
+
+.menu-links a::after{
+content:"";
+width:0%;
+height:2px;
+background:#fcf960;
+position:absolute;
+left:0;
+bottom:-5px;
+transition:0.3s;
+}
+
+.menu-links a:hover::after{
+width:100%;
+}
+
+/* evitar que o menu cubra o banner */
+.categoria {
+    padding: 40px;
+    position: relative;
+}
+
+.galeria-container{
+  overflow:hidden;
+  width:100%;
+  padding:30px 0;
+  position: relative;
+}
+
+.galeria{
+  display:flex;
+  gap:30px;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  cursor:grab;
+  padding:40px;
+}
+
+.galeria:active{
+  cursor:grabbing;
+}
+
+.galeria::-webkit-scrollbar{
+  display:none;
+}
+
+.galeria img{
+  width:520px;
+  height:340px;
+  object-fit:cover;
+  flex-shrink:0;
+  transition:0.3s;
+  user-select:none;
+  pointer-events:none;
+}
+
+.galeria img:hover{
+  transform:scale(1.05);
+}
+/* Setas laterais */
+.seta {
+    position: absolute;
+    top: 60%;
+    transform: translateY(-50%);
+    background: red;
+    border: none;
+    color: white;
+    font-size: 28px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    align-items: center;
+}
+
+.seta:hover {
+    background: darkred;
+    align-items: center;
+}
+
+.seta.esquerda {
+    left: 10px;
+    align-items: center;
+}
+
+.seta.direita {
+    right: 10px;
+    align-items: center;
+}
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 40px;
+}
+
+.card {
+    background: white;
+    width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.preco {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+/* ===== ESTRELAS ===== */
+.estrelas span {
+    font-size: 22px;
+    cursor: pointer;
+    color: #ccc;
+}
+
+.estrelas span.ativo {
+    color: #fbc02d;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #1e3d2f;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #2e7d32;
+}
+/* ===== CADASTRO ===== */
+
+.cadastro{
+background:#f5e6c8;
+padding:80px 20px;
+text-align:center;
+}
+
+.cadastro h2{
+font-size:40px;
+color:#2e8b57;
+margin-bottom:15px;
+}
+
+.cadastro p{
+max-width:700px;
+margin:auto;
+font-size:18px;
+margin-bottom:30px;
+}
+
+.form-cadastro{
+max-width:400px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.form-cadastro input{
+padding:12px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+.form-cadastro button{
+padding:14px;
+font-size:18px;
+background:#2e8b57;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.form-cadastro button:hover{
+background:#41ffb6;
+transform:scale(1.03);
+}
+footer{
+  background:#2e8b57;
+  color:white;
+  padding:40px 20px 20px;
+  font-family:Arial, sans-serif;
+}
+
+.footer-container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:30px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.footer-section{
+  flex:1 1 250px;
+}
+
+.footer-section h3{
+  font-size:18px;
+  margin-bottom:15px;
+  color:#fcf960;
+}
+
+.footer-section p{
+  margin:5px 0;
+  font-size:14px;
+}
+
+.footer-section .pagamento-icons img{
+  width:48px;
+  margin-right:10px;
+  margin-top:5px;
+}
+
+.footer-section .social-icons a{
+  display:block;
+  color:white;
+  text-decoration:none;
+  margin-bottom:8px;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.footer-section .social-icons a:hover{
+  color:#fcf960;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:30px;
+  border-top:1px solid rgba(255,255,255,0.3);
+  padding-top:15px;
+  font-size:13px;
+  opacity:0.8;
+}
+
+/* RESPONSIVO */
+@media(max-width:800px){
+  .footer-container{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+
+  .footer-section{
+    flex:1 1 100%;
+  }
+
+  .footer-section .pagamento-icons img{
+    margin:5px;
+  }
+}
+

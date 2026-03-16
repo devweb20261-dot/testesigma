@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reservar Estadia</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background: linear-gradient(#f5e6c8);
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:14px;
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+width:90%;
+max-width:950px;
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+.campo{
+display:flex;
+flex-direction:column;
+}
+
+label{
+font-size:14px;
+margin-bottom:6px;
+color:#444;
+}
+
+input,select{
+padding:12px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+.hospedes{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.hospedes button{
+width:34px;
+height:34px;
+border:none;
+background:rgb(11, 104, 65);
+color:white;
+font-size:18px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.buscar{
+grid-column:span 4;
+padding:15px;
+border:none;
+background:rgb(12, 128, 80);
+color:white;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+transition:.3s;
+}
+
+.buscar:hover{
+background:rgb(7, 87, 53);
+}
+
+.resultados{
+margin-top:30px;
+}
+
+.quarto{
+border:1px solid #ddd;
+border-radius:8px;
+padding:15px;
+margin-bottom:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.quarto button{
+background:rgb(11, 114, 71);
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+@media(max-width:800px){
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+.buscar{
+grid-column:span 1;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Reservar sua Estadia</h1>
+
+<form id="reservaForm">
+
+<div class="form-grid">
+
+<div class="campo">
+<label>Check-in</label>
+<input type="date" id="checkin">
+</div>
+
+<div class="campo">
+<label>Check-out</label>
+<input type="date" id="checkout">
+</div>
+
+<div class="campo">
+<label>Adultos</label>
+<select id="adultos">
+<option>1</option>
+<option selected>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+<option>6</option>
+<option>7</option>
+<option>8</option>
+</select>
+</div>
+
+<div class="campo">
+<label>Hóspedes</label>
+
+<div class="hospedes">
+<button type="button" onclick="menos()">-</button>
+<input type="text" id="hospedes" value="2" readonly>
+<button type="button" onclick="mais()">+</button>
+</div>
+
+</div>
+
+<button class="buscar" type="submit">
+Ver Disponibilidade
+</button>
+
+</div>
+
+</form>
+
+<div id="resultados" class="resultados"></div>
+
+</div>
+
+<script>
+
+function mais(){
+let h=document.getElementById("hospedes");
+h.value=parseInt(h.value)+1;
+}
+
+function menos(){
+let h=document.getElementById("hospedes");
+if(h.value>1){
+h.value=parseInt(h.value)-1;
+}
+}
+
+document.getElementById("reservaForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let checkin=document.getElementById("checkin").value;
+let checkout=document.getElementById("checkout").value;
+
+let resultados=document.getElementById("resultados");
+
+resultados.innerHTML=`
+
+<h2>Quartos disponíveis</h2>
+
+<div class="quarto">
+<div>
+<strong>Chalé 1 quarto</strong><br>
+
+</div>
+<button onclick="window.location.href='combos.html'">Reservar</button>
+</div>
+
+<div class="quarto">
+<div>
+<strong>Chalé 2 quartos</strong><br>
+
+</div>
+<button onclick="window.location.href='combos.html'">Reservar</button>
+</div>
+
+<div class="quarto">
+<div>
+<strong>Chalé 3 quartos</strong><br>
+
+</div>
+<button onclick="window.location.href='combos.html'">Reservar</button>
+</div>
+
+`;
+
+});
+
+</script>
+
+</body>
+</html>

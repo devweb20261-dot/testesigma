@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Fazenda do Éden - Serviços</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:#f4f4f4;
+}
+
+/* BANNER */
+
+.banner{
+height:500px;
+background:url("https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/a0/2e/f4/caption.jpg?w=900&h=500&s=1");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+text-align:center;
+}
+
+.banner h1{
+font-size:48px;
+padding:20px 40px;
+border-radius:8px;
+}
+
+/* SEÇÃO SERVIÇOS */
+
+.section-servicos{
+padding:60px 10%;
+background:#f5e6c8;
+}
+
+.section-servicos h2{
+text-align:center;
+font-size:36px;
+margin-bottom:40px;
+color:black;
+}
+
+/* GRID */
+.grid-servicos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+/* CARD */
+.card-servico{
+background:#ffffff;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+transition:0.3s;
+text-align:center;
+}
+
+.card-servico:hover{
+transform:translateY(-6px);
+box-shadow:0 10px 25px rgba(0,0,0,0.18);
+}
+
+/* IMAGEM */
+.card-servico img{
+width:100%;
+height:180px;
+object-fit:cover;
+display:block;
+}
+
+/* TEXTO */
+.card-servico h3{
+font-size:20px;
+margin:15px 10px 10px;
+color:#222;
+}
+
+.card-servico p{
+font-size:14px;
+padding:0 15px 20px;
+line-height:1.5;
+color:#555;
+}
+body{
+    margin:0;
+    font-family:'Times New Roman', Times, serif;
+    background-color:#fff8e7;
+    
+}
+
+/* ===== BANNER ===== */
+.banner{
+    height:70vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/ef/ca/f2/pool--v15997587.jpg?w=900&h=500&s=1");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+/* TEXTO */
+.banner-texto{
+    max-width:700px;
+}
+
+.banner-texto h1{
+    font-size:50px;
+    margin-bottom:5px;
+}
+
+.banner-texto p{
+    font-size:18px;
+    line-height:1.4;
+    margin-bottom:10px;
+}
+
+/* BOTÃO */
+.botao-reserva{
+    display:inline-block;
+    margin-top:10px;
+    padding:15px 50px;
+    font-size:18px;
+    color:white;
+    background-color:#2e8b57;
+    border:none;
+    border-radius:5px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.botao-reserva:hover{
+    background-color:#41ffb6;
+    transform:scale(1.05);
+}
+
+/* ===== SEÇÃO RESERVA ===== */
+
+#reserva{
+    padding:80px 20px;
+    text-align:center;
+}
+.logo{
+    width:350px;
+    margin-bottom:5px;
+    display:block;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+@keyframes surgir{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+/* ===== SEÇÃO SOBRE ===== */
+
+.sobre{
+    background-color:#f5e6c8;
+    padding:80px 20px;
+    text-align:center;
+}
+
+.sobre h2{
+    font-size:40px;
+    margin-bottom:25px;
+    color:#2e3b2f;
+}
+
+.sobre p{
+    max-width:900px;
+    margin:auto;
+    font-size:20px;
+    line-height:1.8;
+    color:#333;
+}
+/* ===== MENU ===== */
+
+/* ===== MENU ===== */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:15px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0, 139, 86, 0.945);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.logo-menu{
+width:100px;
+}
+
+/* container dos links */
+.menu-links a{
+color:white;
+text-decoration:none;
+margin-left:30px;
+font-size:17px;
+position:relative;
+}
+
+.menu-links a::after{
+content:"";
+width:0%;
+height:2px;
+background:#fcf960;
+position:absolute;
+left:0;
+bottom:-5px;
+transition:0.3s;
+}
+
+.menu-links a:hover::after{
+width:100%;
+}
+
+
+</style>
+</head>
+
+<body>
+<nav>
+
+<img src="image099-removebg-preview.png" class="logo-menu" alt="Logo">
+
+<div class="menu-links">
+<a href="hotelfazenda.html">Início</a>
+<a href="combos.html">Pacotes</a>
+<a href="serviçosdequarto.html">Serviços e Comodidades</a>
+<a href="roteiro.html">Roteiro</a>
+
+<a href="#">Quartos</a>
+
+
+</div>
+
+</nav>
+<!-- BANNER -->
+
+<div class="banner">
+<h1>Serviços e Comodidades</h1>
+</div>
+
+<!-- SERVIÇOS -->
+
+<section class="section-servicos">
+
+<div class="grid-servicos">
+
+<div class="card-servico">
+<img src="https://www.paradormaritacas.com.br/wp-content/uploads/2024/02/Restaurante-Hotel-Fazenda-Parador-Maritacas-5.webp" width="240" height="180">
+<h3>Restaurante Bo Comer</h3>
+<p>Área de alimentação e Self Service com parcerias locais inspirados na culinária nordestina do Restaurante Bo Comer.</p>
+</div>
+
+<div class="card-servico">
+<img src="https://estribohotelestancia.com.br/wp-content/uploads/2022/06/20220514_EstriboExp_057-scaled.jpg" width="240" height="180">
+<h3>Café da Manhã</h3>
+<p>Café regional servido diariamente no restaurante de maneira Self Service.</p>
+</div>
+
+<div class="card-servico">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Butchardgardens.jpg" width="240" height="180">
+<h3>Visita ao Jardim do Éden</h3>
+<p>Oferecemos de cortesia a entrada, para visitação ao Jardim do Éden.</p>
+</div>
+
+<div class="card-servico">
+<img src="WhatsApp Image 2026-03-11 at 16.21.20.jpeg" width="240" height="180">
+<h3>Loja da Infinity Glow</h3>
+<p>Loja de roupa, acessórios e salão de beleza dos nossos pareceiros da Infinity Glow, aberta das 08h às 20h.</p>
+</div>
+
+<div class="card-servico">
+<img src="WhatsApp Image 2026-03-11 at 16.21.20 (2).jpeg" width="240" height="180">
+<h3>Paradas de ônibus da UrbanGreen Smart</h3>
+<p>Serviços de tranporte e turismo prestados pela UrbanGreen Smart.</p>
+</div>
+
+<div class="card-servico">
+<img src="https://www.fazendaboaesperanca.com.br/site/wp-content/uploads/2015/07/RECEP%C3%87AO_Foto_Gustavo-LovalhoGL-Fotografia0011.jpg" width="240" height="180">
+<h3>Recepção 24h</h3>
+<p>Atendimento disponível durante todo o dia.</p>
+</div>
+
+<div class="card-servico">
+<img src="https://media-cdn.tripadvisor.com/media/photo-s/08/d8/4d/6b/fazzenda-park-hotel.jpg" width="240" height="180">
+<h3>Academia</h3>
+<p>Área de Academia aberta das 08h às 22h.</p>
+</div>
+
+<div class="card-servico">
+<img src="https://www.paradormaritacas.com.br/wp-content/uploads/2024/01/Trilha-Hotel-Fazenda-Parador-Maritacas.webp" width="240" height="180">
+<h3>Trilha pela Serra de Areia</h3>
+<p>Passeio pela trilha da Serra de Areia ao redor do Hotel.</p>
+</div>
+
+<div class="card-servico">
+<img src="https://hotelfazendaflorestadolago.com.br/images/entertainment/lago-pesca/full/foto-lago-pesca-hotel-fazenda-floresta-do-lago-4.jpg" width="240" height="180">
+<h3>Lago de Pesca</h3>
+<p>Serviço de Pesca ambiental no Lago da Trilha do Hotel, aberto para pesca das 08h às 16h.</p>
+</div>
+
+<div class="card-servico">
+<img src="https://cabilavi.com.br/wp-content/uploads/2025/03/lavanderia-insustrial-cabilavi-1024x576.jpg" width="240" height="180">
+<h3>Lavanderia</h3>
+<p>Espaço de Lavenderia na área interna do Hotel aberta das 08h às 22h.</p>
+</div>
+
+<div class="card-servico">
+<img src="https://media-cdn.tripadvisor.com/media/photo-s/0e/e4/4a/e8/casamento-na-fazenda.jpg" width="240" height="180">
+<h3>Espaço para Eventos</h3>
+<p>Temos sala de reunião climatizada com capacidade para 100 pessoas (cadeiras com braço, tela de projeção, projetor de imagem, som e microfone). Salão de festas com capacidade para 300 pessoas.</p>
+</div>
+
+<div class="card-servico">
+<img src="WhatsApp Image 2026-03-11 at 16.21.20 (1).jpeg" width="240" height="180">
+<h3>Serviço de Quarto</h3>
+<p>Disponível diariamente para maior comodidade.</p>
+</div>
+
+<div class="card-servico">
+<img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0e/ef/ca/f5/pool--v15997645.jpg?w=900&h=500&s=1" width="240" height="180">
+<h3>Piscina</h3>
+<p>Piscina disponível para hóspedes das 09h às 22h.</p>
+</div>
+
+<div class="card-servico">
+<img src="https://media-cdn.tripadvisor.com/media/photo-s/05/c3/45/bd/sala-de-jogos.jpg" width="240" height="180">
+<h3>Sala de Jogos</h3>
+<p>Sinuca, ping-pong, cartas, dominó e área de lazer.</p>
+</div>
+
+<div class="card-servico">
+<img src="https://images.trvl-media.com/lodging/76000000/75690000/75686300/75686246/61c65908.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill"width="240" height="180">
+<h3>Estacionamento</h3>
+<p>Estacionamento em frente aos apartamentos.</p>
+</div>
+
+<div class="card-servico">
+<img src="https://media-cdn.tripadvisor.com/media/photo-s/06/cf/cd/a2/semprehotel-tres-lagoas.jpg" width="240" height="180">
+<h3>Internet Wi-fi Grátis</h3>
+<p>Sinal de wifi nas áreas ao ar livre do Hotel, recepção, piscina e restaurante.</p>
+</div>
+
+</div>
+
+</section>
+<footer>
+
+  
+  </div>
+  <div class="footer-container">
+
+    <!-- CONTATO -->
+    <div class="footer-section contato">
+      <h3>Contato</h3>
+      <p>📍 Rua Faz.Jussara S/N,areia,pb,58397-000  123 - Areia, PB</p>
+      <p>📞 (83) 99853-7712</p>
+      <p>✉️ hotelfeden@gmail.com</p>
+    </div>
+
+    <!-- FORMAS DE PAGAMENTO -->
+    <div class="footer-section pagamento">
+      <h3>Formas de Pagamento</h3>
+      <div class="pagamento-icons">
+        <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
+        <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="MasterCard">
+        
+        <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="PayPal">
+      </div>
+    </div>
+
+    <!-- REDES SOCIAIS -->
+    <div class="footer-section redes">
+      <h3>Redes Sociais</h3>
+      <div class="social-icons">
+        <a href="#" target="_blank">📘 Facebook</a>
+        <a href="#" target="_blank">📸 Instagram</a>
+        <a href="#" target="_blank">💬 WhatsApp</a>
+      </div>
+    </div>
+<div class="footer-section">
+    <h3>Patrocinadores</h3>
+     <p>UrbanGreen Smart</p>
+     <p>Infinity Glow</p>
+     <p>Bo comer</p>
+     <p>Ouvi</p>
+
+  </div>
+  
+  
+  <div class="footer-bottom">
+    <p>© 2026 Hotel do Éden - Todos os direitos reservados</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Fazenda do Éden</title>
+
+<style>
+
+/* ===== CONFIGURAÇÃO GERAL ===== */
+body{
+    margin:0;
+    font-family:'Times New Roman', Times, serif;
+     background-color:#fff8e7;
+     padding-top:80px;
+}
+
+/* ===== BANNER ===== */
+.banner{
+    height:70vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+    url("imagemhoteloficial.png");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+/* TEXTO */
+.banner-texto{
+    max-width:700px;
+}
+
+.banner-texto h1{
+    font-size:50px;
+    margin-bottom:5px;
+}
+
+.banner-texto p{
+    font-size:18px;
+    line-height:1.4;
+    margin-bottom:10px;
+}
+
+/* BOTÃO */
+.botao-reserva{
+    display:inline-block;
+    margin-top:10px;
+    padding:15px 50px;
+    font-size:18px;
+    color:white;
+
+    background:linear-gradient(45deg,#2e8b57,#3cb371);
+
+    border:none;
+    border-radius:30px;
+    text-decoration:none;
+
+    transition:0.3s;
+}
+
+.botao-reserva:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+/* ===== SEÇÃO RESERVA ===== */
+
+#reserva{
+    padding:80px 20px;
+    text-align:center;
+}
+.logo{
+    width:350px;
+    margin-bottom:5px;
+    display:block;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+@keyframes surgir{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+/* ===== SEÇÃO SOBRE ===== */
+
+.sobre{
+    background-color:#f5e6c8;
+    padding:80px 20px;
+    text-align:center;
+}
+
+.sobre h2{
+    font-size:40px;
+    margin-bottom:25px;
+    color:#2e3b2f;
+}
+
+.sobre p{
+    max-width:900px;
+    margin:auto;
+    font-size:20px;
+    line-height:1.8;
+    color:#333;
+}
+/* ===== MENU ===== */
+
+/* ===== MENU ===== */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:15px 60px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0, 139, 86, 0.945);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.logo-menu{
+width:100px;
+}
+
+/* container dos links */
+.menu-links a{
+color:white;
+text-decoration:none;
+margin-left:30px;
+font-size:17px;
+position:relative;
+}
+
+.menu-links a::after{
+content:"";
+width:0%;
+height:2px;
+background:#fcf960;
+position:absolute;
+left:0;
+bottom:-5px;
+transition:0.3s;
+}
+
+.menu-links a:hover::after{
+width:100%;
+}
+
+/* evitar que o menu cubra o banner */
+.categoria {
+    padding: 40px;
+    position: relative;
+}
+
+.galeria-container{
+  overflow:hidden;
+  width:100%;
+  padding:30px 0;
+  position: relative;
+}
+
+.galeria{
+  display:flex;
+  gap:30px;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  cursor:grab;
+  padding:40px;
+}
+
+.galeria:active{
+  cursor:grabbing;
+}
+
+.galeria::-webkit-scrollbar{
+  display:none;
+}
+
+.galeria img{
+  width:520px;
+  height:340px;
+  object-fit:cover;
+  flex-shrink:0;
+  border-radius:10px;
+  transition:0.4s;
+}
+
+.galeria img:hover{
+  transform:scale(1.08);
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+/* Setas laterais */
+.seta {
+    position: absolute;
+    top: 60%;
+    transform: translateY(-50%);
+    background: red;
+    border: none;
+    color: white;
+    font-size: 28px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+    align-items: center;
+}
+
+.seta:hover {
+    background: darkred;
+    align-items: center;
+}
+
+.seta.esquerda {
+    left: 10px;
+    align-items: center;
+}
+
+.seta.direita {
+    right: 10px;
+    align-items: center;
+}
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 40px;
+}
+
+.card {
+    background: white;
+    width: 300px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.preco {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+/* ===== ESTRELAS ===== */
+.estrelas span {
+    font-size: 22px;
+    cursor: pointer;
+    color: #ccc;
+}
+
+.estrelas span.ativo {
+    color: #fbc02d;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #1e3d2f;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #2e7d32;
+}
+/* ===== CADASTRO ===== */
+
+.cadastro{
+background:#f5e6c8;
+padding:80px 20px;
+text-align:center;
+}
+
+.cadastro h2{
+font-size:40px;
+color:#2e8b57;
+margin-bottom:15px;
+}
+
+.cadastro p{
+max-width:700px;
+margin:auto;
+font-size:18px;
+margin-bottom:30px;
+}
+
+.form-cadastro{
+max-width:400px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.form-cadastro input{
+padding:12px;
+border-radius:6px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+.form-cadastro button{
+padding:14px;
+font-size:18px;
+background:#2e8b57;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.form-cadastro button:hover{
+background:#41ffb6;
+transform:scale(1.03);
+}
+
+.cartaz{
+    height:70vh;
+
+    background:
+    linear-gradient(rgba(41, 41, 41, 0.6), rgba(0, 0, 0, 0.6)),
+    url("fundo2.jpg");
+
+    background-size:cover;
+    background-position:center;
+ 
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+footer{
+  background:#2e8b57;
+  color:white;
+  padding:40px 20px 20px;
+  font-family:Arial, sans-serif;
+}
+
+.footer-container{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:30px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.footer-section{
+  flex:1 1 250px;
+}
+
+.footer-section h3{
+  font-size:18px;
+  margin-bottom:15px;
+  color:#fcf960;
+}
+
+.footer-section p{
+  margin:5px 0;
+  font-size:14px;
+}
+
+.footer-section .pagamento-icons img{
+  width:48px;
+  margin-right:10px;
+  margin-top:5px;
+}
+
+.footer-section .social-icons a{
+  display:block;
+  color:white;
+  text-decoration:none;
+  margin-bottom:8px;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.footer-section .social-icons a:hover{
+  color:#fcf960;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:30px;
+  border-top:1px solid rgba(255,255,255,0.3);
+  padding-top:15px;
+  font-size:13px;
+  opacity:0.8;
+}
+
+/* RESPONSIVO */
+@media(max-width:800px){
+  .footer-container{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+
+  .footer-section{
+    flex:1 1 100%;
+  }
+
+  .footer-section .pagamento-icons img{
+    margin:5px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+<nav>
+
+<img src="image099-removebg-preview.png" class="logo-menu" alt="Logo">
+
+<div class="menu-links">
+<a href="hotelfazenda.html">Início</a>
+<a href="combos.html">Pacotes</a>
+<a href="serviçosdequarto.html">Serviços e Comodidades</a>
+<a href="roteiro.html">Roteiro</a>
+
+<a href="#">Quartos</a>
+
+
+</div>
+
+</nav>
+<div class="banner">
+
+    <div class="banner-texto">
+
+        <img src="logo987-removebg-preview.png" class="logo" alt="Logo Hotel">
+
+        <h1>Hotel Fazenda do Éden</h1>
+
+        <p>
+        O Hotel Fazenda do Éden é o lugar perfeito para quem busca
+        tranquilidade, natureza e conforto na charmosa cidade de Areia.
+        </p>
+
+        <a href="agenda.html" class="botao-reserva">Reservar Agora</a>
+
+    </div>
+
+</div>
+<section class="sobre">
+
+<h2>Sobre o Hotel do Éden</h2>
+
+<p>
+Aqui você encontra uma estrutura acolhedora com quartos confortáveis,
+áreas verdes, espaços para lazer e uma atmosfera tranquila ideal para
+famílias, casais e amigos.
+
+Cada detalhe foi pensado para proporcionar momentos inesquecíveis,
+seja relaxando em meio à natureza, aproveitando a gastronomia regional
+ou explorando as belezas históricas da cidade.
+</p>
+
+</section>
+<hr style="height:6px; background-color:#2e7d32; border:none;">
+<section class="categoria" id="quartos">
+
+
+
+<div class="galeria">
+    <img src="sala-de-jogos.jpg" alt="">
+    <img src="fazzenda-park-hotel.jpg" alt="">
+    <img src="61c65908.avif" alt="">
+    <img src="casamento-na-fazenda.jpg" alt="">
+<img src="pool--v15997645.jpg" alt="">
+<img src="Butchardgardens.jpg" alt="">
+<img src="Restaurante-Hotel-Fazenda-Parador-Maritacas-5.webp" alt="">
+<img src="https://th.bing.com/th/id/OIP.ZtP62g2fDXxCW1643JS28gHaEK?w=304&h=180&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3" alt="">
+</div>
+<hr style="height:6px; background-color:#2e7d32; border:none;">
+<section class="sobre">
+     
+
+<h2>Reserve sua vaga agora!</h2>
+
+<p>Garanta momentos inesquecíveis no Hotel Fazenda do Éden. Nossa estrutura foi pensada para oferecer conforto, tranquilidade e uma experiência única em meio à natureza.
+
+Devido à grande procura, as vagas são limitadas. Não deixe para depois! Faça sua reserva agora e venha desfrutar de dias especiais com sua família, amigos ou em uma viagem romântica.
+
+Reserve hoje mesmo e assegure sua hospedagem no paraíso.
+</p>
+  
+  <a href="agenda.html" class="botao-reserva">Reservar Agora</a>
+
+
+</section>
+</section>
+<div class="cartaz">
+    <div class="banner-texto">
+<h2 style="font-size: 50px">
+    <strong>
+        Veja nosso Roteiro!
+    </strong>
+</h2>
+<p>Venha ver nossas programações incriveis <br> que lhe aguarda em nosso hotel!</p>
+<a href="roteiro.html" class="botao-reserva ">Roteiro</a>
+
+    </div>
+
+</div>
+
+<hr style="height:6px; background-color:#2e7d32; border:none;">
+
+<section class="cadastro">
+
+<h2><strong>Cadastre-se no nosso site</strong></h2>
+
+<p>
+Crie sua conta para receber ofertas exclusivas, novidades do Hotel Fazenda do Éden
+e garantir suas reservas de forma rápida e segura.
+</p>
+
+<form class="form-cadastro">
+
+<input type="text" placeholder="Nome completo" required>
+
+<input type="email" placeholder="Seu e-mail" required>
+
+<input type="tel" placeholder="Telefone">
+
+<input type="password" placeholder="Crie uma senha" required>
+
+<button type="submit">Criar Conta</button>
+
+</form>
+
+</section>
+<footer>
+
+  
+  </div>
+  <div class="footer-container">
+
+    <!-- CONTATO -->
+    <div class="footer-section contato">
+      <h3>Contato</h3>
+      <p>📍 Rua Faz.Jussara S/N,areia,pb,58397-000  123 - Areia, PB</p>
+      <p>📞 (83) 99853-7712</p>
+      <p>✉️ hotelfeden@gmail.com</p>
+    </div>
+
+    <!-- FORMAS DE PAGAMENTO -->
+    <div class="footer-section pagamento">
+      <h3>Formas de Pagamento</h3>
+      <div class="pagamento-icons">
+        <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
+        <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="MasterCard">
+        
+        <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="PayPal">
+      </div>
+    </div>
+
+    <!-- REDES SOCIAIS -->
+    <div class="footer-section redes">
+      <h3>Redes Sociais</h3>
+      <div class="social-icons">
+        <a href="#" target="_blank">📘 Facebook</a>
+        <a href="#" target="_blank">📸 Instagram</a>
+        <a href="#" target="_blank">💬 WhatsApp</a>
+      </div>
+    </div>
+<div class="footer-section">
+    <h3>Patrocinadores</h3>
+     <p>UrbanGreen Smart</p>
+     <p>Infinity Glow</p>
+     <p>Bo comer</p>
+     <p>Ouvi</p>
+
+  </div>
+  
+  
+  <div class="footer-bottom">
+    <p>© 2026 Hotel do Éden - Todos os direitos reservados</p>
+  </div>
+</footer>
+<script>
+    const galeria = document.querySelector(".galeria");
+
+let isDragging = false;
+let startX;
+let scrollInicial;
+
+/* ARRASTAR COM MOUSE */
+galeria.addEventListener("mousedown", (e) => {
+  isDragging = true;
+  startX = e.pageX - galeria.offsetLeft;
+  scrollInicial = galeria.scrollLeft;
+  galeria.style.cursor = "grabbing";
+});
+
+galeria.addEventListener("mouseleave", () => {
+  isDragging = false;
+  galeria.style.cursor = "grab";
+});
+
+galeria.addEventListener("mouseup", () => {
+  isDragging = false;
+  galeria.style.cursor = "grab";
+});
+
+galeria.addEventListener("mousemove", (e) => {
+  if(!isDragging) return;
+  e.preventDefault();
+  const x = e.pageX - galeria.offsetLeft;
+  const walk = (x - startX) * 2; // velocidade do drag
+  galeria.scrollLeft = scrollInicial - walk;
+});
+
+/* ARRASTAR COM TOUCH (mobile) */
+galeria.addEventListener("touchstart", (e) => {
+  isDragging = true;
+  startX = e.touches[0].pageX - galeria.offsetLeft;
+  scrollInicial = galeria.scrollLeft;
+});
+
+galeria.addEventListener("touchend", () => {
+  isDragging = false;
+});
+
+galeria.addEventListener("touchmove", (e) => {
+  if(!isDragging) return;
+  const x = e.touches[0].pageX - galeria.offsetLeft;
+  const walk = (x - startX) * 2;
+  galeria.scrollLeft = scrollInicial - walk;
+});
+</script>
+
+
+</body>
+</html>
